@@ -702,9 +702,9 @@
           <iframe id="youtubePlayer" title="Video de Mentorah" src="https://www.youtube-nocookie.com/embed/TxJfsy0N-Xw?autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="eager"></iframe>
         </div>
         <div class="video-controls" aria-label="Seleccionar video">
-          <button class="video-chip active" type="button" data-video="TxJfsy0N-Xw" data-title="Cafetería Rentable">Cuantos cafés necesita vender una cafetería para ser rentable</button>
-          <button class="video-chip" type="button" data-video="4u5nIhp8vBg&t=1s" data-title="¿Cómo vender Shein en 2026?">¿Cómo vender Shein en 2026?</button>
-          <button class="video-chip" type="button" data-video="G8xMc5ENFKY&t=31s" data-title="24/7 AI Agent for WhatsApp">24/7 AI Agent for WhatsApp</button>
+          <button class="video-chip active" type="button" data-video="TxJfsy0N-Xw" data-title="Cafetería Rentable">Cafetería rentable</button>
+          <button class="video-chip" type="button" data-video="4u5nIhp8vBg" data-start="1" data-title="¿Cómo vender Shein en 2026?">¿Cómo vender Shein en 2026?</button>
+          <button class="video-chip" type="button" data-video="G8xMc5ENFKY" data-start="31" data-title="24/7 AI Agent for WhatsApp">24/7 AI Agent for WhatsApp</button>
         </div>
       </div>
     </section>
@@ -766,9 +766,10 @@
     const playVideo = (chip, autoplay = true) => {
       chips.forEach(btn => btn.classList.toggle('active', btn === chip));
       const id = chip.dataset.video;
+      const start = chip.dataset.start ? `&start=${chip.dataset.start}` : '';
       const title = chip.dataset.title;
       player.title = title;
-      player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=${autoplay ? 1 : 0}&mute=1&playsinline=1&rel=0&modestbranding=1`;
+      player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=${autoplay ? 1 : 0}&mute=1&playsinline=1&rel=0&modestbranding=1${start}`;
     };
     const startRotation = () => {
       clearInterval(rotationTimer);
